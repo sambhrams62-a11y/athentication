@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authentication System</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Background Elements -->
+    <div class="blob shape1"></div>
+    <div class="blob shape2"></div>
+
+    <div class="container" id="app">
+        <!-- Auth Form Wrapper -->
+        <div class="auth-wrapper glass" id="authWrapper">
+            <!-- Header section with switch -->
+            <div class="auth-header">
+                <button class="toggle-btn active" id="btnShowLogin">Sign In</button>
+                <button class="toggle-btn" id="btnShowRegister">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <div class="input-group">
+                    <input type="email" id="loginEmail" required placeholder="Email Address">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" required placeholder="Password">
+                </div>
+                <!-- Message Box -->
+                <div id="loginMessage" class="message-box"></div>
+                <button type="submit" class="submit-btn" id="loginSubmitBtn">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <div class="input-group">
+                    <input type="text" id="registerName" required placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <input type="email" id="registerEmail" required placeholder="Email Address">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="registerPassword" required placeholder="Password">
+                </div>
+                <!-- Message Box -->
+                <div id="registerMessage" class="message-box"></div>
+                <button type="submit" class="submit-btn" id="registerSubmitBtn">Register</button>
+            </form>
+        </div>
+
+        <!-- Dashboard Wrapper -->
+        <div class="dashboard-wrapper glass hidden" id="dashboardWrapper">
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <button class="logout-btn" id="btnLogout">Log Out</button>
+            </div>
+            <div class="profile-card">
+                <h3>Welcome, <span id="profileName" class="gradient-text">Loading...</span></h3>
+                <p>Email: <span id="profileEmail"></span></p>
+                <p class="status-msg success">Logged in successfully via JWT Token!</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
